@@ -1,0 +1,26 @@
+{
+ "box": 64.0,
+ "t": 6.0,
+ "tb": 6.0,
+ "t2": 4.5,
+ "a": 24.0,
+ "ro": 9.0,
+ "Rout": 22.0,
+ "lens": 0.4,
+ "tilt": 0.0,
+ "globe": "cross",
+ "cap_ratio": 1.5,
+ "gap_ratio": 0.75,
+ "weight": 700,
+ "stack_ratio": 2.6,
+ "stack_gap": 1.1,
+ "sub_gap": 0.9,
+ "tracking": 0.28,
+ "margin": 0.04,
+ "lockup": {
+  "size": 58.645114587055915,
+  "cap": 42.66666666666666,
+  "gap": 31.999999999999993,
+  "width": 657.95
+ }
+}

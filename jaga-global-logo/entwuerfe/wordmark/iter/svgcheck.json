@@ -1,0 +1,5 @@
+{"file": "logo-dark.svg", "errors": [], "warnings": [], "viewBox": [-2.305, 23.281, 961.221, 80.684], "aspect": 11.9134, "tags": {"svg": 1, "path": 3}, "fills": ["#c9ced6", "#f2f4f7"], "stroke_attrs": 0, "transforms": 0, "bytes": 4315}
+{"file": "logo-light.svg", "errors": [], "warnings": [], "viewBox": [-2.305, 23.281, 961.221, 80.684], "aspect": 11.9134, "tags": {"svg": 1, "path": 3}, "fills": ["#060606", "#6f7783"], "stroke_attrs": 0, "transforms": 0, "bytes": 4315}
+{"file": "mark.svg", "errors": [], "warnings": [], "viewBox": [0.0, 23.281, 74.092, 80.684], "aspect": 0.9183, "tags": {"svg": 1, "path": 1}, "fills": ["#c9ced6"], "stroke_attrs": 0, "transforms": 0, "bytes": 921}
+{"file": "mark-light.svg", "errors": [], "warnings": [], "viewBox": [0.0, 23.281, 74.092, 80.684], "aspect": 0.9183, "tags": {"svg": 1, "path": 1}, "fills": ["#060606"], "stroke_attrs": 0, "transforms": 0, "bytes": 921}
+{"file": "stacked-dark.svg", "errors": [], "warnings": [], "viewBox": [-7.514, 18.072, 366.745, 221.246], "aspect": 1.6576, "tags": {"svg": 1, "path": 4}, "fills": ["#c9ced6", "#f2f4f7"], "stroke_attrs": 0, "transforms": 0, "bytes": 11356}

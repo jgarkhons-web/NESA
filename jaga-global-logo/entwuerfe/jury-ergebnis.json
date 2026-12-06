@@ -1,0 +1,108 @@
+{
+  "winner": "meridian",
+  "ranking": [
+    {
+      "slug": "meridian",
+      "avg": 6.67
+    },
+    {
+      "slug": "jg-monogram",
+      "avg": 6.33
+    },
+    {
+      "slug": "wordmark",
+      "avg": 6.17
+    },
+    {
+      "slug": "j-orbit",
+      "avg": 5.83
+    },
+    {
+      "slug": "viewport",
+      "avg": 4.67
+    },
+    {
+      "slug": "dotglobe",
+      "avg": 4.17
+    }
+  ],
+  "judgments": [
+    {
+      "lens": "marke",
+      "ranking": [
+        "wordmark",
+        "j-orbit",
+        "viewport",
+        "meridian",
+        "dotglobe",
+        "jg-monogram"
+      ]
+    },
+    {
+      "lens": "handwerk",
+      "ranking": [
+        "jg-monogram",
+        "meridian",
+        "wordmark",
+        "j-orbit",
+        "viewport",
+        "dotglobe"
+      ]
+    },
+    {
+      "lens": "kunde",
+      "ranking": [
+        "meridian",
+        "jg-monogram",
+        "j-orbit",
+        "wordmark",
+        "dotglobe",
+        "viewport"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "meridian",
+      "name": "MERIDIAN",
+      "idea": "Der vertraute Favicon-Globus (Kreis, ein Meridian, Äquator) wird als geometrisch konstruiertes Fill-only-Zeichen neu gezeichnet: ein kräftiger Ring mit typografischer Strichstärkenkorrektur (8 an den Seiten, 7 an den Polen, wie das O der Wortmarke), eine schlanke Meridian-Ellipse, die 2,4 Einheiten in den Ring hinein „landet\", und ein Äquator, der als zwei Striche mit exakt H/16 Abstand hinter dem Meridian verschwindet. Dieser eine Knock-out löst die Überschneidungen des alten Icons auf, gibt dem Zeichen Tiefe und lässt es wie ein Präzisionsinstrument wirken; Silhouette und Farbwelt (Schwarz/Silber, Inter Tight 700, 0,28 em Tracking, „GLOBAL\" in Silber) bleiben erkennbar JAGA Global.",
+      "ok": true,
+      "self_critique": "Ehrlich betrachtet: (1) Die Marke bleibt eine Globus-Ikone, auch wenn sie sauberer gezeichnet ist – der Wiedererkennungswert liegt in der Präzision, nicht in einer überraschenden Form; wer ein wirklich eigenständiges Markenzeichen will, bekommt hier eher ein sehr gutes Icon. (2) In mittleren Größen (90–320 px) können Ring und Äquatorstriche kurz als „Ǝ ( ) E\" gelesen werden, bevor der Globus einrastet; Verlängerung der Striche und ein schmalerer Meridian haben das abgemildert, aber nicht ganz beseitigt. (3) Die Innenkontur des Meridians läuft an den Polen in geometrisch korrekte, aber spitze Linsen-Enden aus und die Landung im Ring bildet einen spitzen Keil – bei 2 m Breite sichtbar und bewusst so belassen, ein Typograf würde dort evtl. noch ausrunden. (4) Bei 16 px verschwinden die Äquatorstriche, es bleibt Ring + senkrechte Linse (lesbar, aber nicht mehr „erklärbar\"); Ring 8/64 ist für ein Favicon schon an der kräftigen Grenze. (5) Helle Variante ist komplett schwarz und verliert die Zweifarbigkeit von „GLOBAL\"; der Varianten-Vergleich (Knock-out vs. 3D-konsistent vs. offener Ring) hat die physikalisch konsistente 3D-Fassung verworfen, weil sie als „G/€\" las – ein Rest Vereinfachung bleibt also bewusst im Zeichen. Alle Varianten liegen in work/ zur Nachprüfung."
+    },
+    {
+      "slug": "j-orbit",
+      "name": "J-ORBIT · „Achse\"",
+      "idea": "Das J ist die Achse eines Globus: ein gerader Schaft, der oben als Pol aus der Umlaufbahn ragt und unten im Haken aufsetzt. Die Orbit-Ellipse – der Äquator des alten Favicons, in die Perspektive gekippt – läuft vorn über den Schaft und hinten hinter ihm durch; zwei reine Flächen, die sich verschränken und ohne Linien Tiefe erzeugen. Das J ist geometrisch nach den Proportionen des Wortmarken-J (Inter Tight 700) konstruiert, der Orbit-Rand liegt links exakt bündig mit der Hakenkante, so dass Zeichen und Box symmetrisch um die Achse stehen.",
+      "ok": true,
+      "self_critique": "Ehrlich: (1) Bei 16 px zerfällt das Zeichen in Pol – Linse – Haken; das J ist erst ab ca. 24–32 px eindeutig. Ein Favicon braucht die dunkle Kachel, und eine eigens vereinfachte 16-px-Fassung (z. B. ohne Schaftlücke) habe ich nicht geliefert. (2) Die vordere Bahn liegt oben, d. h. man blickt leicht von unten auf den Ring – physikalisch für einen Globus ungewöhnlich; ich habe das bewusst für die Lesbarkeit des J-Körpers (Schaft + Haken bleiben zusammenhängend) in Kauf genommen. (3) Die beiden Stummel der hinteren Bahn rechts und links vom Schaft sind ein etwas kleinteiliges Detail; vor allem der rechte „Fuß\" könnte stören. (4) Die Silhouette „Buchstabe mit flachem Ring\" bleibt verwandt mit generischen Planeten-/Orbit-Icons; die Eigenständigkeit liegt in der typografischen Herleitung, der bündigen Ausrichtung und der Verschränkung, nicht in einer neuen Grundform. (5) Der Silberverlauf auf der Marke in logo-dark/stacked ist Finish, kein Muss – die flache Fassung liegt als logo-dark-flat.svg bei; wer Strenge will, nimmt die. (6) Die Marke ist deutlich fetter als die 700er-Wortmarke; gewollt, aber in sehr kleinem Druck könnte 800 für die Wortmarke robuster sein. Keine Strokes, keine Transforms, alle Zahlen ≤ 3 Dezimalen, Mindeststeg/Lücke 7/101 ≈ 1/14.5 H, svgcheck ohne errors."
+    },
+    {
+      "slug": "jg-monogram",
+      "name": "Tangente (JG-Monogramm)",
+      "idea": "J und G sind ein einziger Strich: Der J-Stamm steht tangential an der rechten Seite der kreisrunden G-Schale, geht am Äquator ohne Knick in den unteren Bogen (den Haken des J) über, und dieser Bogen wird zur Schale des G – dem Globus. Der Bogen läuft exakt 270° bis 12 Uhr, der Sporn ist die halbe Äquatorlinie bis zur Kreismitte; Spornende und Terminalschnitt liegen auf derselben Senkrechten und bilden so einen impliziten Meridian. Eine Strichstärke (0.155 H, identisch mit dem Stammgewicht der Inter-Tight-700-Wortmarke), ein geschlossener Fill-Pfad, quadratische Marke 100 × 100.",
+      "ok": true,
+      "self_critique": "Ehrlich: Das G ist die stärkere Hälfte. Auf den ersten Blick liest man ein offenes, geometrisches G mit Stamm; das J erschließt sich erst im zweiten Blick über Stamm + Haken. Jeder Versuch, den Stamm über die Schale hinaus zu verlängern (iter/m, v2a/v2c), kippte sofort in ein kleines „d\" – daher die bündige Oberkante als Kompromiss. Bei 16 px verschmilzt der Sporn mit dem Stamm zu einem Punkt; die Silhouette (Dreiviertelkreis + Stamm) trägt, aber ein eigener Favicon-Schnitt mit etwas längerem Sporn wäre besser. Der Übergang Stamm→Bogen bei 3 Uhr ist streng kreisförmig (G1-stetig, nicht kurvaturstetig); auf einem 2-m-Schild kann man dort einen leichten optischen „Knick\" wahrnehmen – ein Spline-Ausgleich wurde bewusst nicht gemacht, um die Konstruktion rein zu halten. Die helle Variante ist komplett schwarz (Regel 6), verliert also den zweifarbigen Charakter der dunklen Variante. Restrisiko: Die Form gehört zur Familie „Kreis + senkrechte Linie\" (Power-Symbol); Sporn und offenes Viertel unterscheiden sie, aber nicht zu hundert Prozent. Keine Verlaufsvariante geliefert (flächig gewählt; ein Silber-Verlauf auf der Marke wäre über build.py leicht ergänzbar)."
+    },
+    {
+      "slug": "wordmark",
+      "name": "O-Globus (Wortmarke-first)",
+      "idea": "Das Logo ist die Wortmarke selbst: „JAGA GLOBAL\" in Inter Tight Bold, Versalien, Tracking .28em, JAGA weiß / GLOBAL silber. Ein einziges gezeichnetes Detail macht sie zur Marke: Das Original-O von GLOBAL trägt einen Meridian (zwei echte Ellipsen, Strichstärke 6/74.7 der Höhe), dessen Loch bis in den Ring läuft und von der Innenkante flach gekappt wird – drei Gegenformen von Pol zu Pol wie beim Drahtgitter-Globus. Dieses O ist zugleich das alleinstehende Zeichen (Favicon, Avatar, Schild) und führt das bestehende Ring+Meridian-Favicon aus der Hausschrift heraus weiter.",
+      "ok": true,
+      "self_critique": "Iterationen: (1) Linse als Paralleloffset – Loch wurde spitz (Blatt-Optik) und die Konturlaufrichtung erzeugte eine schwarze Kappe im Ring; (2) echte Ellipsen, Laufrichtung korrigiert, Rastervergleich von Breite/Stärke/Überlappung – Variante mit geschlossenem Loch las sich als „Bohne\"; (3) Loch läuft in den Ring und wird gekappt → klassische Meridian-Lesart, bei 16/32 px geprüft. Noch schwach: Die Marke ist bewusst nah am bestehenden Favicon-Motiv (Ring + Meridian) – eigenständig vor allem durch die Schrift-O-Proportion und die flach gekappten Gegenformen, nicht durch eine völlig neue Figur; wer ein überraschendes Zeichen erwartet, bekommt hier Typografie. Das O ist leicht oval (0.91), als Globus-Symbol also kein perfekter Kreis. In der Wortmarke verschwindet das Detail unter ca. 20 px Versalhöhe (Nav < 160 px) zu einem leicht dunkleren O; das Detail macht das O zudem etwas „schwärzer\" als seine Nachbarbuchstaben. Die spitzen Gegenform-Enden an den Polen sind typografisch normal, aber geometrisch feiner als 1/24 (Negativform, läuft bei kleinen Größen zu). Keine Verlaufsvariante erzeugt (flächig, wie gefordert). Helle Variante nutzt GLOBAL in #6f7783, was auf Weiß etwas weniger Kontrast hat als Vollschwarz."
+    },
+    {
+      "slug": "viewport",
+      "name": "Viewport – die Welt im Fenster",
+      "idea": "Zwei Ecken eines Browser-Viewports (oben links / unten rechts, außen gerundet wie das App-Icon, innen konzentrisch) rahmen einen auf drei Linien reduzierten Drahtgitter-Globus: Ring, ein Meridian, der Äquator. Das Zeichen führt den bestehenden Favicon-Globus fort, gibt ihm aber mit dem Rahmen eine eigene Aussage: JAGA Global setzt einen Betrieb in den Ausschnitt, in dem die Welt ihn sieht. Konstruiert auf einem 64er-Raster mit genau zwei Strichstärken (6 und 4,5), reine Füllflächen, Lockup mit Inter Tight 700 (Tracking 0,28 em, Marke = 1,6 × Versalhöhe, „GLOBAL\" in Silber).",
+      "ok": true,
+      "self_critique": "Ehrlich: (1) Die Eck-Klammern um ein rundes Objekt tragen eine „Fokus/Scan\"-Assoziation (Kamera-Fokusrahmen, QR-Scan); der Globus-Raster hält sie in Schach, aber ganz weg ist sie nicht. (2) Der Globus ist eine Verfeinerung des bestehenden Favicon-Motivs (Ring + Meridian + Äquator), kein neu erfundenes Zeichen – die Eigenständigkeit kommt aus dem Rahmen, nicht aus der Kugel. Reduziertere Varianten (nur Linse, geneigte Linse, Segment-Scheibe) wurden gebaut und verworfen, weil sie bei 16/32 px als „(0)\", „Ø\" oder Wasserball lasen. (3) Bei 16 px wird das Innere des Globus zu einem dichten Punkt – lesbar als Kugel zwischen zwei Ecken, aber Meridian und Äquator sind dort nicht mehr einzeln erkennbar; die auslaufenden Keile, wo die Linse in den Ring mündet, unterschreiten dort naturgemäß die 1/16-Regel (wie bei jedem gezeichneten Globusraster). (4) Im horizontalen Lockup wirkt die Marke neben der sehr breiten, gesperrten Wortmarke klein; mit Verhältnis 1,6 × Versalhöhe ist die Obergrenze des Briefings ausgereizt. (5) Der Abstand Klammerende → Ring (5,2 Einheiten) ist korrekt, aber knapp; bei Stick oder Gravur in sehr kleinen Größen sollte man das App-Icon ohne Klammern-Nähe prüfen. (6) Der Silberverlauf läuft diagonal über die ganze Marke; auf den Klammer-Enden wird er dunkel – für Druck nur die flachen Varianten verwenden."
+    },
+    {
+      "slug": "dotglobe",
+      "name": "Raster-Globus",
+      "idea": "Die Welt als Punktraster: 33 Punkte sitzen exakt auf den Knoten eines Gradnetzes (16 Meridiane, Parallelkreise alle 22,5°), orthografisch auf eine Kugel projiziert, deren Nordpol um die Erdachsenneigung 23,4° zum Betrachter gekippt ist – so werden die Breitenkreise zu gekrümmten Reihen und die Kugel entsteht ohne Umriss, allein aus Verdichtung, Schrumpfung und radialer Verkürzung der Punkte zum Rand. Pixel werden zum Globus. Unter ca. 48 px übernimmt mark-small.svg: dieselbe Kugel und Neigung mit nur 10 Knoten (Pol + drei gekrümmte Dreierreihen), die bei 16 px noch 2,6-px-Punkte mit ≥ 1 px Luft haben.",
+      "ok": true,
+      "self_critique": "Ehrlich: (1) Die Hauptmarke ist unter ca. 48 px nur noch Textur – das Konzept braucht zwingend das Zwei-Marken-System (mark.svg / mark-small.svg); in der 30-px-Navigation muss die kleine Marke stehen, und zwei Zeichen zu pflegen ist Markenführungs-Aufwand. (2) Der Umriss ist leicht polygonal: Die Reihenenden auf den Meridianen ±45°/±67,5° bilden bei 2 und 10 Uhr sichtbare „Speichen\", und oben links/rechts ist die Kontur etwas abgeflacht (Radien 0,85–0,95 R). Das ist bei einem 22,5°-Netz unter der 1/24-Regel nicht weiter zu glätten, ohne Punkte unter die Mindestbreite zu drücken – das kritische Paar (45° N, 45°/67,5° O) liegt exakt auf dem Limit von 1/24 H. (3) Die radiale Verkürzung der Punkte (Faktor 0,78 + 0,22·cos θ) ist aus Regelgründen so sanft, dass sie erst ab Visitenkarten-/Schildgröße wirkt; am Bildschirm sieht man überwiegend Kreise. (4) Das Genre „Punktkugel\" ist in der Tech-/Datenwelt verbreitet; die Eigenständigkeit kommt aus der exakten Konstruktion (Erdneigung, reduzierter Polring, Schwerpunkt-Ausrichtung), nicht aus einer einzigartigen Form. Der im Winkel angeregte J-Bezug fehlt: Beide getesteten Varianten (J als betonte/negative Punktspur, J als massive Meridian-Äquator-Linie, siehe iter/proto5.png) schwächten die Kugel und wirkten gimmickhaft, deshalb verworfen. (5) Zarte Punkte gegen die 700er-Wortmarke bleiben ein Gewichtskontrast; mit 1,5 × Versalhöhe ist das Lockup ausbalanciert, bei Breiten unter ca. 240 px vergraut die Marke dennoch schneller als die Schrift. (6) Die 16-px-Kleinmarke liest sich als Punktball mit Pol, kann aber als „Figur/Pyramide\" missverstanden werden; die gekrümmten Reihen sind erst ab 24 px erkennbar."
+    }
+  ]
+}
