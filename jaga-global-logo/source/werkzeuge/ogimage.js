@@ -1,8 +1,9 @@
 // ogimage.js <final-dir> <out.png> [claim]  -> 1200x630 dark social preview with the horizontal logo
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const FONTS = process.env.JAGA_FONTS || require('path').join(__dirname, '..', 'fonts', 'ttf');
 const [d, out, claim = 'Websites, die Nordhorn staunen lassen'] = process.argv.slice(2);
 const b64 = f => 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(d, f)).toString('base64');
-const font = 'data:font/ttf;base64,' + fs.readFileSync((process.env.JAGA_FONTS || path.join(__dirname, 'fonts')) + '/InterTight-500.ttf').toString('base64');
+const font = 'data:font/ttf;base64,' + fs.readFileSync(FONTS + '/InterTight-500.ttf').toString('base64');
 const mono = 'data:font/ttf;base64,' + fs.readFileSync('/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Medium.ttf').toString('base64');
 const html = `<html><head><style>
 @font-face{font-family:IT;src:url(${font})}@font-face{font-family:JB;src:url(${mono})}

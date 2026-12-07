@@ -54,7 +54,7 @@ def parts(p):
     inner = ellipse_path(cx, cy, R - p['ring'], R - p['pole'])
     ring = op(outer, inner, 'DIFFERENCE')
     j, ji = j_path(p)
-    band = equator_band(p)
+    band = op(equator_band(p), outer, 'INTERSECTION')     # the latitude never leaves the sphere's outline
     big = 4 * R
     eqL = op(band, rect_path(cx - big, cy - big, ji['sl'] - p['eq_gap'], cy + big), 'INTERSECTION')
     out = dict(ring=ring, inner=inner, j=j, eqL=eqL, ji=ji)
@@ -143,21 +143,65 @@ def pixel16(s):
 # ---------------------------------------------------------------- round 3: pixel cuts for 16 / 24 / 32 / 48 px
 # Every cut is a separate drawing on the pixel grid of its target size. All straight edges lie on whole pixels; the
 # curved equator of the master becomes a staircase of whole pixels (no half-covered rows on the arms).
-def stair(master, s, side):
+def fit_levels(ideal, min_tread=3, end_min=2, end_level=None):
+    """quantise an arm's ideal top edge (floats, one per column, ordered from the ring towards the stem) into a
+    staircase of whole rows: every step is exactly 1 row, every tread is >= min_tread px (the stem-end tread
+    >= end_min). A tread narrower than 3 px at the ring would leave a 1-2 px slot (notch) under it, walled in by the
+    ring and the next step. Least squares over all admissible compositions; end_level fixes the stem-end row."""
+    n = len(ideal)
+    def comps(rest, first):
+        if rest == 0:
+            yield []
+            return
+        for w in range(1, rest + 1):
+            last = w == rest
+            lo = min_tread if (first or not last) else end_min
+            if w < lo and not (first and last):
+                continue
+            for tail in comps(rest - w, False):
+                yield [w] + tail
+    best = None
+    for parts in comps(n, True):
+        if len(parts) == 1 and parts[0] < 1:
+            continue
+        off = [i for i, w in enumerate(parts) for _ in range(w)]
+        if end_level is None:
+            l0 = round(sum(v - o for v, o in zip(ideal, off)) / n)
+        else:
+            l0 = end_level - (len(parts) - 1)
+        err = sum((l0 + o - v) ** 2 for v, o in zip(ideal, off))
+        if best is None or err < best[0] - 1e-9:
+            best = (err, [l0 + o for o in off], parts)
+    return best[1], best[2]
+
+def stair(master, s, side, end_level=None):
     """rectangles (x0, y0, x1, y1) in px for one equator arm, following the master's curved centreline.
-    master: the 64-grid parameter dict, s: dict(N, R, eq_t, x0, x1) with x0..x1 = visible arm columns in px."""
+    master: the 64-grid parameter dict, s: dict(N, R, eq_t, x0, x1) with x0..x1 = visible arm columns in px.
+    s['axis_px'] (the pixel stem's centre) maps every column to the master by its distance from the J axis, so both
+    arms are sampled symmetrically about the stem (the master's equator is centred on the J axis).
+    The rows come from fit_levels(): whole-row steps, treads >= 3 px at the ring (no notches under the arm)."""
     N, R = s['N'], s['R']
     off = N / 2 - R; k = 2 * R / 64.0
     t = s['eq_t']
-    cols = []
-    for c in range(int(s['x0']), int(s['x1'])):
-        gx = (c + 0.5 - off) / k
-        y = off + k * eq_centre_y(master, gx) + s.get('eq_dy', 0.0)
-        cols.append((c, int(math.floor(y - t / 2 + 0.5))))
-    for c, top in s.get('eq_override', {}).get(side, {}).items():
-        cols = [(cc, top if cc == c else tt) for cc, tt in cols]
+    m_axis = master['stem_r'] - master['line'] / 2
+    cols = list(range(int(s['x0']), int(s['x1'])))
+    ideal = []
+    for c in cols:
+        if 'axis_px' in s:
+            gx = m_axis + (c + 0.5 - s['axis_px']) / k
+        else:
+            gx = (c + 0.5 - off) / k
+        ideal.append(off + k * eq_centre_y(master, gx) + s.get('eq_dy', 0.0) - t / 2)
+    if side == 'R':
+        cols.reverse(); ideal.reverse()                      # always ordered ring -> stem
+    if 'eq_rows' in s:                                      # explicit rows (ring -> stem), for hand-tuned cuts
+        lv = list(s['eq_rows'][side]); parts = None
+    else:
+        lv, parts = fit_levels(ideal, s.get('min_tread', 3), s.get('end_tread', 2), end_level)
+    if side == 'R':
+        cols.reverse(); lv.reverse()
     rects = []
-    for c, top in cols:
+    for c, top in zip(cols, lv):
         if rects and rects[-1][1] == top and rects[-1][2] == c:
             rects[-1] = (rects[-1][0], top, c + 1, top + t)
         else:
@@ -171,11 +215,17 @@ def stair(master, s, side):
 
 def pixel_j(s):
     """J on whole pixels: stem [sx0, sx1], hook [hx0, hx1], bottom row band [by0, by1], terminal top `term`;
-    the outer bottom corners are chamfered by `ch` px (45 deg, reads as round at this size), the inner corner by `chi`."""
+    the outer bottom corners are chamfered by `ch` px (45 deg, reads as round at this size), the inner corner by `chi`.
+    sq=True: the outer corners are cut as whole pixels (a 1-px step, no half-covered pixel)."""
     sx0, sx1, hx0, hx1, by0, by1, tm = s['sx0'], s['sx1'], s['hx0'], s['hx1'], s['by0'], s['by1'], s['term']
     top = s['stem_top']; ch = s.get('ch', 1); chs = s.get('chs', ch); chi = s.get('chi', 0)
     c = Contours()
-    c.M(sx0, top).L(sx1, top).L(sx1, by1 - chs).L(sx1 - chs, by1).L(hx0 + ch, by1).L(hx0, by1 - ch).L(hx0, tm).L(hx1, tm)
+    c.M(sx0, top).L(sx1, top)
+    if s.get('sq'):
+        c.L(sx1, by1 - chs).L(sx1 - chs, by1 - chs).L(sx1 - chs, by1).L(hx0 + ch, by1).L(hx0 + ch, by1 - ch).L(hx0, by1 - ch)
+    else:
+        c.L(sx1, by1 - chs).L(sx1 - chs, by1).L(hx0 + ch, by1).L(hx0, by1 - ch)
+    c.L(hx0, tm).L(hx1, tm)
     c.L(hx1, by0 - chi).L(hx1 + chi, by0).L(sx0 - chi, by0).L(sx0, by0 - chi)
     return c.Z().p
 
@@ -192,14 +242,15 @@ def pixel_cut(master, s):
     else:
         j = pixel_j(s['j']); sl, sr, boti = s['j']['sx0'], s['j']['sx1'], s['j']['by0']
     inner_x = c0 - (R - s['ring'])
-    sL = dict(s, x0=math.floor(inner_x), x1=sl - s['eq_gap'])
+    axis = dict(axis_px=(sl + sr) / 2) if s.get('on_axis', True) else {}
+    sL = dict(s, x0=math.floor(inner_x), x1=sl - s['eq_gap'], **axis)
     eqL = None; rects = stair(master, sL, 'L')
     for r in rects:
         e = rect_path(*r); eqL = e if eqL is None else op(eqL, e, 'UNION')
     out = dict(ring=ring, inner=inner, j=j, eqL=eqL, ji=dict(sl=sl, sr=sr, boti=boti), rects=list(rects))
     if s.get('right_stub', True):
-        sR = dict(s, x0=sr + s['eq_gap'], x1=math.ceil(N - inner_x))
-        eqR = None; rr = stair(master, sR, 'R')
+        sR = dict(s, x0=sr + s['eq_gap'], x1=math.ceil(N - inner_x), **axis)
+        eqR = None; rr = stair(master, sR, 'R', end_level=None if s.get('free_stub') else rects[-1][1])
         for r in rr:
             e = rect_path(*r); eqR = e if eqR is None else op(eqR, e, 'UNION')
         out['eqR'] = eqR; out['rects'] += rr

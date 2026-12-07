@@ -1,8 +1,9 @@
 // profilepreview.js <profile-dir> <out.png> : circle-cropped profile pictures at real display sizes, dark + light UI
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const FONTS = process.env.JAGA_FONTS || require('path').join(__dirname, '..', 'fonts', 'ttf');
 const [d, out] = process.argv.slice(2);
 const img = f => 'data:image/png;base64,' + fs.readFileSync(path.join(d, f)).toString('base64');
-const IT = n => 'data:font/ttf;base64,' + fs.readFileSync(`${process.env.JAGA_FONTS || path.join(__dirname, 'fonts')}/InterTight-${n}.ttf`).toString('base64');
+const IT = n => 'data:font/ttf;base64,' + fs.readFileSync(`${FONTS}/InterTight-${n}.ttf`).toString('base64');
 const JB = 'data:font/ttf;base64,' + fs.readFileSync('/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Medium.ttf').toString('base64');
 const has = f => fs.existsSync(path.join(d, f));
 const dk = img('profilbild-dunkel-1080.png'), sv = has('profilbild-silber-1080.png') ? img('profilbild-silber-1080.png') : null, hl = img('profilbild-hell-1080.png');

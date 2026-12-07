@@ -10,7 +10,7 @@ CLI (prints the d string):
   shapes.py arc CX CY R W A0 A1 [round|butt]   # band along a circle from angle A0 to A1 (|A1-A0| < 360)
   shapes.py seg X1 Y1 X2 Y2 W [round|butt]     # straight stroke segment as a filled shape
   shapes.py bar X Y W H [RX]               # (rounded) rectangle
-Import:  sys.path.insert(0,'source/werkzeuge'); from shapes import *
+Import:  sys.path.insert(0,'<pfad>/source/werkzeuge'); from shapes import *
 """
 import math, sys
 

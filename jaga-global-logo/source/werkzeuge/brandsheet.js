@@ -1,8 +1,9 @@
 // brandsheet.js <final-dir> <out.png>  -> 1800px wide overview sheet (Logo-Übersicht) as PNG
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
+const FONTS = process.env.JAGA_FONTS || require('path').join(__dirname, '..', 'fonts', 'ttf');
 const [d, out] = process.argv.slice(2);
 const b64 = f => fs.existsSync(path.join(d, f)) ? 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(d, f)).toString('base64') : '';
-const font = w => 'data:font/ttf;base64,' + fs.readFileSync(`${process.env.JAGA_FONTS || path.join(__dirname, 'fonts')}/InterTight-${w}.ttf`).toString('base64');
+const font = w => 'data:font/ttf;base64,' + fs.readFileSync(`${FONTS}/InterTight-${w}.ttf`).toString('base64');
 const mono = 'data:font/ttf;base64,' + fs.readFileSync('/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Medium.ttf').toString('base64');
 const sw = (hex, name) => `<div class="sw"><div class="chip" style="background:${hex}"></div><div class="lbl">${name}<br><span>${hex}</span></div></div>`;
 const html = `<html><head><style>
