@@ -4,7 +4,8 @@ const [d, out] = process.argv.slice(2);
 const img = f => 'data:image/png;base64,' + fs.readFileSync(path.join(d, f)).toString('base64');
 const IT = n => 'data:font/ttf;base64,' + fs.readFileSync(`${process.env.JAGA_FONTS || path.join(__dirname, 'fonts')}/InterTight-${n}.ttf`).toString('base64');
 const JB = 'data:font/ttf;base64,' + fs.readFileSync('/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Medium.ttf').toString('base64');
-const dk = img('profilbild-dunkel-1080.png'), sv = img('profilbild-silber-1080.png'), hl = img('profilbild-hell-1080.png');
+const has = f => fs.existsSync(path.join(d, f));
+const dk = img('profilbild-dunkel-1080.png'), sv = has('profilbild-silber-1080.png') ? img('profilbild-silber-1080.png') : null, hl = img('profilbild-hell-1080.png');
 const sizes = [[32, 'Kommentar'], [40, 'Chatliste klein'], [49, 'WhatsApp-Chatliste'], [56, 'Story-Leiste'], [77, 'Insta-Profil (Mobil)'], [110, 'Profilseite'], [180, 'Profilseite groß']];
 const row = (src, theme) => `<div class="row ${theme}">${sizes.map(([s, l]) => `<div class="cell"><img src="${src}" style="width:${s}px;height:${s}px"><span>${s} px<br>${l}</span></div>`).join('')}</div>`;
 const chat = (src, theme) => `<div class="chat ${theme}">${[['JAGA Global', 'Ihre neue Website ist online ✓', '09:41'], ['Kundin', 'Danke, sieht super aus!', '09:12']].map(([n, m, t], i) => `<div class="msg">${i ? '<div class="ph"></div>' : `<img src="${src}">`}<div class="tx"><b>${n}</b><span>${m}</span></div><em>${t}</em></div>`).join('')}</div>`;
@@ -25,7 +26,7 @@ h2{font:500 12px JB;letter-spacing:.16em;text-transform:uppercase;color:#9ca2ab;
 </style></head><body>
 <h1>JAGA Global – Profilbild</h1><p class="s">So wirkt das Profilbild in echter Anzeigegröße, rund zugeschnitten wie bei WhatsApp, Instagram, TikTok &amp; Co.</p>
 <h2>Varianten (rund und quadratisch)</h2>
-<div class="big"><div><img class="round" src="${dk}"><span>Dunkel · Empfehlung</span></div><div><img class="round" src="${sv}"><span>Silber-Verlauf</span></div><div style="background:#fff"><img class="round" src="${hl}"><span>Hell</span></div><div><img src="${dk}"><span>Quadratisch (LinkedIn-Seite, Google)</span></div></div>
+<div class="big"><div><img class="round" src="${dk}"><span>Dunkel · Empfehlung</span></div>${sv ? `<div><img class="round" src="${sv}"><span>Silber-Verlauf</span></div>` : ''}<div style="background:#fff"><img class="round" src="${hl}"><span>Hell</span></div><div><img src="${dk}"><span>Quadratisch (LinkedIn-Seite, Google)</span></div></div>
 <h2>Echte Größen · dunkles Design der Apps</h2>${row(dk, 'dark')}
 <h2>Echte Größen · helles Design der Apps</h2>${row(dk, 'light')}
 <h2>In der Chatliste</h2><div class="chats">${chat(dk, 'dark')}${chat(dk, 'light')}</div>

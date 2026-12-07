@@ -1,14 +1,15 @@
-// profile.js <svg-dir> <out-dir> [ratio=0.60]
-// Profile pictures for social platforms: square, solid background, mark centred inside the circular crop.
+// profile.js <svg-dir> <out-dir> [ratio=0.79]
+// Profile pictures for social platforms: square, solid background, mark centred inside the circular crop at 79 % of the
+// diameter (J and equator carry the disc; a small mark in a big circle reads as a button / coin / placeholder avatar).
+// Two variants: dunkel (recommended) and hell. No silver gradient: the mark is always flat (rule of the logo system).
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [dir, out, ratioArg] = process.argv.slice(2);
 if (!dir || !out) { console.error('usage: profile.js <svg-dir> <out-dir> [ratio]'); process.exit(1) }
-const RATIO = parseFloat(ratioArg || '0.60');
+const RATIO = parseFloat(ratioArg || '0.79');
 const inner = f => { const s = fs.readFileSync(path.join(dir, f), 'utf8'); return s.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '') };
 const recolor = (s, c) => s.replace(/fill="(?!none)[^"]*"/g, `fill="${c}"`).replace(/fill:\s*(?!none)[^;"]+/g, `fill:${c}`);
 const VARIANTS = {
   dunkel: { bg: '#060606', mark: recolor(inner('mark.svg'), '#c9ced6') },
-  silber: { bg: '#060606', mark: recolor(inner('mark.svg'), 'url(#pg)'), grad: true },
   hell:   { bg: '#f2f4f7', mark: recolor(inner(fs.existsSync(path.join(dir, 'mark-light.svg')) ? 'mark-light.svg' : 'mark.svg'), '#060606') },
 };
 const PLATFORMS = [ // [file, size, note]

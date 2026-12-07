@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Lint a logo SVG for portability. svgcheck.py file.svg [more.svg ...]  -> JSON per file; exit 1 if any 'errors'.
 errors: no viewBox, <text>/<tspan>, <script>, <image>, <foreignObject>, external href, <use>, <filter>, <mask>, <style>, missing xmlns
-warnings: stroke attributes present (final masters must be fill-only), gradients, transforms, >60 KB
+warnings: stroke attributes present (final masters must be fill-only), gradients, transforms, >60 KB,
+          root <svg> without width/height (an <img> without CSS size then stretches to the container width: huge or
+          unpredictable logos in mail signatures, CMS editors, Office, Markdown)
 """
 import sys, json, re
 import xml.etree.ElementTree as ET
@@ -18,6 +20,9 @@ for fn in sys.argv[1:]:
     if 'xmlns="http://www.w3.org/2000/svg"' not in raw: rep['errors'].append('missing xmlns')
     vb = root.get('viewBox')
     if not vb: rep['errors'].append('missing viewBox')
+    rw, rh = root.get('width'), root.get('height')
+    rep['size'] = [rw or '-', rh or '-']
+    if not (rw and rh): rep['warnings'].append('root <svg> has no width/height (natural size undefined in <img>, mail, CMS, Office)')
     else:
         try:
             x, y, w, h = [float(v) for v in vb.replace(',', ' ').split()]

@@ -1,3 +1,5 @@
+> **Archiv.** „Meridian" hat die Jury-Runde gewonnen und wurde danach zum finalen Zeichen **„J-Achse"** weiterentwickelt: Ring und Äquator bleiben, aus dem Meridian wird das J von JAGA. Dieser Entwurf ist nur noch Dokumentation und wird nicht mehr verwendet. Das gültige Logo steht in `svg/` (siehe `README.md` im Hauptordner). Die frühere Vorschau liegt hier als `vorschau-entwurf-meridian.png`.
+
 # MERIDIAN — JAGA Global
 
 **Idee.** Der bekannte Globus des Favicons (Kreis, ein Meridian, Äquator) wird als geometrisch konstruiertes,

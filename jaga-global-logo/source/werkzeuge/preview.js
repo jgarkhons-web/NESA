@@ -21,11 +21,11 @@ a{color:#c9ced6}
 <h1>JAGA Global – Logo-Paket</h1><div class="sub">Offline-Vorschau aller Dateien. Details und Regeln: <a href="README.md">README.md</a></div>
 <h2>Primärlogo</h2><div class="grid">${card('dark', 'svg/logo-dark.svg', 560)}${card('light', 'svg/logo-light.svg', 560)}${card('dark', 'svg/logo-dark-silver.svg', 560)}</div>
 <h2>Gestapelt</h2><div class="grid">${card('dark', 'svg/stacked-dark.svg', 300)}${card('light', 'svg/stacked-light.svg', 300)}</div>
-<h2>Marke · App-Icon · Wortmarke</h2><div class="grid">${card('dark', 'svg/mark.svg', 150)}${card('light', 'svg/mark-light.svg', 150)}${card('light', 'svg/app-icon.svg', 150, '', 'border-radius:22%')}${card('dark', 'svg/wordmark-dark.svg', 320)}${card('light', 'svg/wordmark-light.svg', 320)}</div>
+<h2>Marke · App-Icon · Wortmarke</h2><div class="grid">${card('dark', 'svg/mark.svg', 150)}${card('light', 'svg/mark-light.svg', 150)}${card('light', 'svg/app-icon.svg', 150, '', 'border-radius:22%')}${card('light', 'svg/avatar-round.svg', 150, 'svg/avatar-round.svg (rund)', 'border-radius:50%')}${card('dark', 'svg/wordmark-dark.svg', 320)}${card('light', 'svg/wordmark-light.svg', 320)}</div>
 <h2>Einfarbig</h2><div class="grid">${card('light', 'svg/mono/logo-mono-black.svg', 520)}${card('dark', 'svg/mono/logo-mono-white.svg', 520)}${card('light', 'svg/mono/mark-mono-black.svg', 120)}${card('dark', 'svg/mono/mark-mono-white.svg', 120)}</div>
 <h2>Skalierung</h2><div class="grid">
-<figure class="card dark sizes"><img src="svg/logo-dark.svg" style="width:260px"><img src="svg/logo-dark.svg" style="width:150px"><img src="svg/logo-dark.svg" style="width:96px"><img src="svg/mark.svg" style="width:64px"><img src="svg/mark.svg" style="width:32px"><img src="svg/mark.svg" style="width:16px"><img src="favicon/favicon-32.png" style="width:32px"><img src="favicon/favicon-16.png" style="width:16px"></figure>
-<figure class="card light sizes"><img src="svg/logo-light.svg" style="width:260px"><img src="svg/logo-light.svg" style="width:150px"><img src="svg/logo-light.svg" style="width:96px"><img src="svg/mark-light.svg" style="width:64px"><img src="svg/mark-light.svg" style="width:32px"><img src="svg/mark-light.svg" style="width:16px"></figure></div>
+<figure class="card dark sizes"><img src="svg/logo-dark.svg" style="width:440px"><img src="svg/logo-dark.svg" style="width:320px"><img src="svg/mark.svg" style="width:64px"><img src="svg/mark.svg" style="width:32px"><img src="svg/mark-24.svg" style="width:24px"><img src="svg/mark-16.svg" style="width:16px"><img src="favicon/favicon-32.png" style="width:32px"><img src="favicon/favicon-16.png" style="width:16px"><figcaption>Mindestgrößen: horizontal 320 px · Marke 32 px · darunter mark-24 / mark-16</figcaption></figure>
+<figure class="card light sizes"><img src="svg/logo-light.svg" style="width:440px"><img src="svg/logo-light.svg" style="width:320px"><img src="svg/mark-light.svg" style="width:64px"><img src="svg/mark-light.svg" style="width:32px"><img src="svg/mark-24-light.svg" style="width:24px"><img src="svg/mark-16-light.svg" style="width:16px"></figure></div>
 <h2>Profilbilder (WhatsApp, Instagram, TikTok …)</h2><div class="grid">${card('light', 'profilbilder/profilbild-dunkel-1080.png', 220, 'Dunkel · Empfehlung', 'border-radius:50%')}${card('light', 'profilbilder/profilbild-silber-1080.png', 220, 'Silber-Verlauf', 'border-radius:50%')}${card('dark', 'profilbilder/profilbild-hell-1080.png', 220, 'Hell', 'border-radius:50%')}</div>
 <div class="grid" style="margin-top:14px">${card('dark', 'profilbilder/vorschau.png', 1100, 'profilbilder/vorschau.png – echte Anzeigegrößen')}</div>
 <h2>Link-Vorschau</h2><div class="grid">${card('dark', 'social/og-image-1200x630.png', 600, 'social/og-image-1200x630.png')}</div>
@@ -34,8 +34,7 @@ a{color:#c9ced6}
 <tr><td><span class="chip" style="background:#f2f4f7"></span>Weiß</td><td><code>#f2f4f7</code></td><td>Wortmarke auf dunklem Grund</td></tr>
 <tr><td><span class="chip" style="background:#c9ced6"></span>Silber</td><td><code>#c9ced6</code></td><td>Marke / Akzent auf dunklem Grund</td></tr>
 <tr><td><span class="chip" style="background:#6f7783"></span>Silber dunkel</td><td><code>#6f7783</code></td><td>Marke / Akzent auf hellem Grund</td></tr></table>
-<h2>Favicon einbinden</h2><pre><code>&lt;link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml"&gt;
-&lt;link rel="icon" href="/favicon/favicon.ico" sizes="any"&gt;
+<h2>Favicon einbinden</h2><pre><code>&lt;link rel="icon" href="/favicon/favicon.ico" sizes="16x16 24x24 32x32 48x48"&gt;
 &lt;link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png"&gt;
 &lt;link rel="manifest" href="/favicon/site.webmanifest"&gt;
 &lt;meta name="theme-color" content="#060606"&gt;</code></pre>
